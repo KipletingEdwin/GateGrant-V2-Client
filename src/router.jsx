@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router";
 import { AuthLayout } from "./pages/AuthLayout";
 import { NotFound } from "./pages/NotFound";
@@ -18,4 +19,6 @@ const router = createBrowserRouter([
         path: '/signup',
         element: <SignUp/>
     }
-])
+]);
+
+export default router;
