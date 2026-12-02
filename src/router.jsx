@@ -1,26 +1,46 @@
 
-import { createBrowserRouter } from "react-router";
-import { AuthLayout } from "./pages/AuthLayout";
-import { NotFound } from "./pages/NotFound";
-import { Login } from "./pages/Login";
-import { SignUp } from "./pages/SignUp";
+import { createBrowserRouter, Navigate } from "react-router";
+import LoginPage from "./pages/LoginPage";
+import { AppShell } from "./components/layout/AppShell";
+import { QueuePage } from "./pages/QueuePage";
+import { NewRequestPage } from "./pages/NewRequestPage";
+import { RequestDetailPage } from "./pages/RequestDetailPage";
+import { AuditLogPage } from "./pages/AuditLogPage";
+import { SandboxPage } from "./pages/SandboxPage";
+
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <AuthLayout />,
-    errorElement: <NotFound />,
+    path: "/login",
+    element: <LoginPage/>
+  },
+  {
+    element: <AppShell/>,
     children: [
       {
-        path: "/login",
-        element: <Login />,
+        index: true, element: <Navigate to='/requests' replace />
       },
       {
-        path: "/signup",
-        element: <SignUp />,
+        path: '/requests', element: <QueuePage/>
       },
-    ],
+      {
+        path: '/requests/new', element: <NewRequestPage/>
+      },
+      {
+        path: '/requests/:id', element: <RequestDetailPage/>
+      },
+      {
+        path: '/audit', element: <AuditLogPage/>
+      },
+      {
+        path: '/sandbox', element: <SandboxPage/>
+      }
+    ]
   },
+
+  {
+    path: '*', element: <Navigate to="/requests" replace />
+  }
 ]);
 
 export default router;
