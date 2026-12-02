@@ -1,8 +1,61 @@
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { Outlet, useLocation } from 'react-router';
+import { Sidebar } from './Sidebar';
+import { Header } from './Header';
+
+const demoUser = { name: 'Edwin Kipleting', role: 'reviewer' }
 
 export const AppShell = () => {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation()
+
+  // Close  the drawer after navigating
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
+
+  //Close the drawer with Escape key
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const onKey = (e) => e.onKey === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
+
   return (
-    <div>AppShell</div>
+    <div className='flex min-h-screen'>
+
+      {/* Desktop Sidebar */}
+      <Sidebar className="hidden md:flex sticky top-0 h-screen"/>
+
+      {/* Mobile drawer */}
+
+      {
+        menuOpen && (
+          <div className='md:hidden'>
+            <div className='fixed inset-0 z-30 bg-black/40'
+            onClick={() => setMenuOpen(false)}
+            />
+            <Sidebar
+            className="fixed inset-y-0 left-0 z-40 shadow-pop"
+            onNavigate={() => setMenuOpen(false)}
+            />
+          </div>
+        )}
+
+        <div className='flex min-w-0 flex-1 flex-col'>
+          <Header user={demoUser} onMenuClick={() => setMenuOpen(true)}/>
+            <main className='flex-1 p-4 md:p-8'>
+              <Outlet/>
+            </main>
+        </div>
+
+
+    </div>
   )
 }
