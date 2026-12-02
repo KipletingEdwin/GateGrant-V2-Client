@@ -1,2 +1,12 @@
 
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Manrope:wght@200..800&family=Quicksand:wght@300..700&display=swap');
 @import "tailwindcss";
+
+@theme {
+    --font-manrope: "Manrope", sans-serif;
+    --font-quicksand: "Quicksand", sans-serif;
+}
+
+body {
+    font-family: var(--font-quicksand);
+}

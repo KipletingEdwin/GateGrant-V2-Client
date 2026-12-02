@@ -6,19 +6,21 @@ import { Login } from "./pages/Login";
 import { SignUp } from "./pages/SignUp";
 
 const router = createBrowserRouter([
-    {
-        path: '/',
-        element: <AuthLayout/>,
-        errorElement: <NotFound/>
-    },
-    {
-        path: '/login',
-        element: <Login/>
-    },
-    {
-        path: '/signup',
-        element: <SignUp/>
-    }
+  {
+    path: "/",
+    element: <AuthLayout />,
+    errorElement: <NotFound />,
+    children: [
+      {
+        path: "/login",
+        element: <Login />,
+      },
+      {
+        path: "/signup",
+        element: <SignUp />,
+      },
+    ],
+  },
 ]);
 
 export default router;
